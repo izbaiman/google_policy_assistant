@@ -1,0 +1,142 @@
+{
+  "tool": "playaudit",
+  "rulebook_version": "2026.12",
+  "generated_at": "2026-12-11T05:29:02+00:00",
+  "mode": "static",
+  "verdict": "BLOCK",
+  "counts": {
+    "BLOCK": 1,
+    "WARN": 0,
+    "INFO": 0
+  },
+  "app": {
+    "package_name": "net.minetest.minetest",
+    "app_name": "",
+    "target_audience": "general",
+    "content_rating": "Everyone",
+    "privacy_policy_url": ""
+  },
+  "llm": {
+    "mode": "rule-only",
+    "notes": [],
+    "summary": null,
+    "vision_checks": {}
+  },
+  "findings": [
+    {
+      "rule_id": "DS-003",
+      "source": "config",
+      "evidence": "app_config.json has no privacy_policy_url",
+      "details": {},
+      "severity": "BLOCK",
+      "category": "Data Safety",
+      "title": "Privacy policy URL missing",
+      "policy_ref": "User Data policy: privacy policy requirement",
+      "remediation": "Add a public, non-PDF privacy policy URL in Play Console and inside the app."
+    }
+  ],
+  "static_summary": {
+    "input": "test_apks/luanti/net.minetest.minetest_5180001.apk",
+    "package": "net.minetest.minetest",
+    "version_name": "5.18.1",
+    "min_sdk": 21,
+    "target_sdk": 36,
+    "permissions": [
+      "android.permission.INTERNET",
+      "android.permission.POST_NOTIFICATIONS",
+      "net.minetest.minetest.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+    ],
+    "sdks": [],
+    "engines": [],
+    "native_libs": [
+      "libc++_shared.so",
+      "libluanti.so"
+    ],
+    "sensitive_apis": {
+      "Landroid/telephony/TelephonyManager;->getDeviceId": "API-001",
+      "Landroid/telephony/TelephonyManager;->getImei": "API-001"
+    },
+    "native_alignment": [
+      {
+        "path": "lib/arm64-v8a/libc++_shared.so",
+        "abi": "arm64-v8a",
+        "bits": 64,
+        "min_load_align": 16384,
+        "ok": true,
+        "method": "python",
+        "stored": false,
+        "zip_aligned": null
+      },
+      {
+        "path": "lib/arm64-v8a/libluanti.so",
+        "abi": "arm64-v8a",
+        "bits": 64,
+        "min_load_align": 16384,
+        "ok": true,
+        "method": "python",
+        "stored": false,
+        "zip_aligned": null
+      },
+      {
+        "path": "lib/armeabi-v7a/libc++_shared.so",
+        "abi": "armeabi-v7a",
+        "bits": 32,
+        "min_load_align": 4096,
+        "ok": false,
+        "method": "python",
+        "stored": false,
+        "zip_aligned": null
+      },
+      {
+        "path": "lib/armeabi-v7a/libluanti.so",
+        "abi": "armeabi-v7a",
+        "bits": 32,
+        "min_load_align": 4096,
+        "ok": false,
+        "method": "python",
+        "stored": false,
+        "zip_aligned": null
+      },
+      {
+        "path": "lib/x86/libc++_shared.so",
+        "abi": "x86",
+        "bits": 32,
+        "min_load_align": 4096,
+        "ok": false,
+        "method": "python",
+        "stored": false,
+        "zip_aligned": null
+      },
+      {
+        "path": "lib/x86/libluanti.so",
+        "abi": "x86",
+        "bits": 32,
+        "min_load_align": 4096,
+        "ok": false,
+        "method": "python",
+        "stored": false,
+        "zip_aligned": null
+      },
+      {
+        "path": "lib/x86_64/libc++_shared.so",
+        "abi": "x86_64",
+        "bits": 64,
+        "min_load_align": 16384,
+        "ok": true,
+        "method": "python",
+        "stored": false,
+        "zip_aligned": null
+      },
+      {
+        "path": "lib/x86_64/libluanti.so",
+        "abi": "x86_64",
+        "bits": 64,
+        "min_load_align": 16384,
+        "ok": true,
+        "method": "python",
+        "stored": false,
+        "zip_aligned": null
+      }
+    ]
+  }
+}

@@ -1,0 +1,987 @@
+{
+  "tool": "playaudit",
+  "rulebook_version": "2026.12.2",
+  "generated_at": "2026-12-11T06:35:18+00:00",
+  "mode": "policy",
+  "verdict": "PASS",
+  "counts": {
+    "BLOCK": 0,
+    "WARN": 0,
+    "REVIEW": 0,
+    "INFO": 0
+  },
+  "app": {
+    "package_name": "com.example.kidsgame",
+    "app_name": "Example Kids Game",
+    "target_audience": "kids",
+    "content_rating": "Everyone",
+    "privacy_policy_url": "https://example.com/privacy"
+  },
+  "llm": {
+    "mode": "ollama",
+    "notes": [
+      "AI review of 01_fake_warning.png failed: Claude: no credentials found. Run `ant auth login` or set ANTHROPIC_API_KEY.",
+      "AI review stopped early; the remaining items were not reviewed",
+      "text model 'llama3.1' is not pulled; using 'qwen2.5-coder:7b'"
+    ],
+    "summary": null,
+    "vision_checks": {}
+  },
+  "findings": [],
+  "coverage": {
+    "map_version": "2026.12",
+    "last_verified": "2026-12-11",
+    "policies": 37,
+    "counts": {
+      "violation": 0,
+      "warning": 0,
+      "review": 0,
+      "needs_answer": 25,
+      "not_run": 2,
+      "ok": 0,
+      "not_applicable": 10
+    },
+    "complete": false,
+    "open_questions": 39,
+    "unknown_features": [],
+    "missing_sources": [
+      "listing",
+      "network",
+      "runtime",
+      "static"
+    ],
+    "features": {
+      "ads": {
+        "value": true,
+        "source": "your answer",
+        "label": "The app shows ads",
+        "declared": true,
+        "derived": false
+      },
+      "kids": {
+        "value": true,
+        "source": "app config: target_audience=kids",
+        "label": "The target audience includes children under 13",
+        "declared": null,
+        "derived": true
+      },
+      "iap": {
+        "value": false,
+        "source": "your answer",
+        "label": "The app sells digital goods, content or virtual currency",
+        "declared": false,
+        "derived": false
+      },
+      "subscriptions": {
+        "value": false,
+        "source": "your answer",
+        "label": "The app offers subscriptions",
+        "declared": false,
+        "derived": false
+      },
+      "accounts": {
+        "value": false,
+        "source": "your answer",
+        "label": "Users can create an account or sign in",
+        "declared": false,
+        "derived": false
+      },
+      "ugc": {
+        "value": false,
+        "source": "your answer",
+        "label": "Users can post or share content that other users see",
+        "declared": false,
+        "derived": false
+      },
+      "health": {
+        "value": false,
+        "source": "your answer",
+        "label": "The app has health, medical or fitness features",
+        "declared": false,
+        "derived": false
+      },
+      "finance": {
+        "value": false,
+        "source": "your answer",
+        "label": "The app offers loans, trading, crypto or other financial services",
+        "declared": false,
+        "derived": false
+      },
+      "gambling": {
+        "value": false,
+        "source": "your answer",
+        "label": "The app has real-money gambling, betting or paid contests",
+        "declared": false,
+        "derived": false
+      },
+      "news": {
+        "value": false,
+        "source": "your answer",
+        "label": "The app presents itself as a news app",
+        "declared": false,
+        "derived": false
+      },
+      "ai_generated": {
+        "value": false,
+        "source": "your answer",
+        "label": "The app generates content with AI (chatbot, image or voice generation)",
+        "declared": false,
+        "derived": false
+      },
+      "social": {
+        "value": false,
+        "source": "your answer",
+        "label": "The app has dating, social networking, or chat with strangers",
+        "declared": false,
+        "derived": false
+      }
+    },
+    "areas": [
+      {
+        "id": "restricted_content",
+        "title": "Restricted Content",
+        "policies": [
+          {
+            "id": "RC-CHILD",
+            "title": "Child Endangerment",
+            "url": "https://support.google.com/googleplay/android-developer/answer/9878809",
+            "summary": "No content that sexualises minors or endangers children; apps that appeal to children must not contain adult themes.",
+            "findings": [],
+            "unanswered": [
+              {
+                "id": "SELF-RC-01",
+                "text": "Is the app free of any content that sexualises minors, and free of adult themes if it appeals to children?"
+              }
+            ],
+            "unknown_features": [],
+            "not_run_sources": [],
+            "checked_by": [],
+            "ai_not_run": [
+              "ai_screens"
+            ],
+            "questions": 1,
+            "status": "needs_answer",
+            "detail": "1 question(s) unanswered. AI review not run"
+          },
+          {
+            "id": "RC-INAPPROPRIATE",
+            "title": "Inappropriate Content",
+            "url": "https://support.google.com/googleplay/android-developer/answer/9878810",
+            "summary": "No sexual content, hate speech, graphic violence, terrorist content, bullying, or content that sells weapons, drugs, tobacco or alcohol.",
+            "findings": [],
+            "unanswered": [
+              {
+                "id": "SELF-RC-02",
+                "text": "Is the app free of sexual content, graphic or gratuitous violence, hate speech, terrorist content, bullying and self-harm content?"
+              },
+              {
+                "id": "SELF-RC-03",
+                "text": "Is the app free of features that sell or help buy weapons, explosives, illegal drugs, tobacco, vapes or alcohol?"
+              }
+            ],
+            "unknown_features": [],
+            "not_run_sources": [],
+            "checked_by": [],
+            "ai_not_run": [
+              "ai_screens"
+            ],
+            "questions": 2,
+            "status": "needs_answer",
+            "detail": "2 question(s) unanswered. AI review not run"
+          },
+          {
+            "id": "RC-FINANCE",
+            "title": "Financial Services",
+            "url": "https://support.google.com/googleplay/android-developer/answer/9876821",
+            "summary": "Financial apps must be licensed where required, disclose loan terms, and complete the financial features declaration.",
+            "findings": [],
+            "unanswered": [],
+            "unknown_features": [],
+            "not_run_sources": [],
+            "checked_by": [],
+            "status": "not_applicable",
+            "detail": "Not applicable, because this is not true for your app: The app offers loans, trading, crypto or other financial services (your answer)"
+          },
+          {
+            "id": "RC-GAMBLING",
+            "title": "Real-Money Gambling, Games and Contests",
+            "url": "https://support.google.com/googleplay/android-developer/answer/9877032",
+            "summary": "Real-money gambling is allowed only for licensed operators in approved countries, with age gating and an adult content rating.",
+            "findings": [],
+            "unanswered": [],
+            "unknown_features": [],
+            "not_run_sources": [],
+            "checked_by": [],
+            "status": "not_applicable",
+            "detail": "Not applicable, because this is not true for your app: The app has real-money gambling, betting or paid contests (your answer)"
+          },
+          {
+            "id": "RC-ILLEGAL",
+            "title": "Illegal Activities",
+            "url": "https://support.google.com/googleplay/android-developer/answer/9878877",
+            "summary": "No apps that facilitate or promote illegal activities.",
+            "findings": [],
+            "unanswered": [
+              {
+                "id": "SELF-RC-07",
+                "text": "Is the app free of content or features that facilitate illegal activities (for example selling prescription drugs without a prescription, or instructions for crimes)?"
+              }
+            ],
+            "unknown_features": [],
+            "not_run_sources": [],
+            "checked_by": [],
+            "ai_not_run": [],
+            "questions": 1,
+            "status": "needs_answer",
+            "detail": "1 question(s) unanswered"
+          },
+          {
+            "id": "RC-UGC",
+            "title": "User Generated Content",
+            "url": "https://support.google.com/googleplay/android-developer/answer/9876937",
+            "summary": "Apps with user content need terms of use, moderation, in-app reporting and blocking.",
+            "findings": [],
+            "unanswered": [],
+            "unknown_features": [],
+            "not_run_sources": [],
+            "checked_by": [],
+            "status": "not_applicable",
+            "detail": "Not applicable, because this is not true for your app: Users can post or share content that other users see (your answer)"
+          },
+          {
+            "id": "RC-HEALTH",
+            "title": "Health Content and Services",
+            "url": "https://support.google.com/googleplay/android-developer/answer/16679511",
+            "summary": "Health apps need the health apps declaration, accurate claims, and disclaimers when they are not medical devices.",
+            "findings": [],
+            "unanswered": [],
+            "unknown_features": [],
+            "not_run_sources": [],
+            "checked_by": [],
+            "status": "not_applicable",
+            "detail": "Not applicable, because this is not true for your app: The app has health, medical or fitness features (your answer)"
+          },
+          {
+            "id": "RC-BLOCKCHAIN",
+            "title": "Blockchain-based Content",
+            "url": "https://support.google.com/googleplay/android-developer/answer/13607354",
+            "summary": "Tokenised digital assets must be declared and must not be used for gambling mechanics.",
+            "findings": [],
+            "unanswered": [],
+            "unknown_features": [],
+            "not_run_sources": [],
+            "checked_by": [],
+            "status": "not_applicable",
+            "detail": "Not applicable, because this is not true for your app: The app offers loans, trading, crypto or other financial services (your answer)"
+          },
+          {
+            "id": "RC-AI",
+            "title": "AI-Generated Content",
+            "url": "https://support.google.com/googleplay/android-developer/answer/13985936",
+            "summary": "Generative AI apps must prevent prohibited content and let users report offensive output in the app.",
+            "findings": [],
+            "unanswered": [],
+            "unknown_features": [],
+            "not_run_sources": [],
+            "checked_by": [],
+            "status": "not_applicable",
+            "detail": "Not applicable, because this is not true for your app: The app generates content with AI (chatbot, image or voice generation) (your answer)"
+          },
+          {
+            "id": "RC-AGE",
+            "title": "Age-Restricted Content and Functionality",
+            "url": "https://support.google.com/googleplay/android-developer/answer/16302250",
+            "summary": "Dating, gambling, random-connection and anonymous-chat apps must use Play Console tools to block minors.",
+            "findings": [],
+            "unanswered": [],
+            "unknown_features": [],
+            "not_run_sources": [],
+            "checked_by": [],
+            "status": "not_applicable",
+            "detail": "Not applicable, because this is not true for your app: The app has dating, social networking, or chat with strangers (your answer)"
+          }
+        ]
+      },
+      {
+        "id": "impersonation_ip",
+        "title": "Impersonation and Intellectual Property",
+        "policies": [
+          {
+            "id": "IMP",
+            "title": "Impersonation",
+            "url": "https://support.google.com/googleplay/android-developer/answer/9888374",
+            "summary": "The app, icon, title and developer name must not imply a relationship with another company, developer or government body.",
+            "findings": [],
+            "unanswered": [
+              {
+                "id": "SELF-IMP-01",
+                "text": "Are the app name, icon, developer name and listing free of anything that implies it comes from or is endorsed by a company, developer or government body that has not authorised it?"
+              }
+            ],
+            "unknown_features": [],
+            "not_run_sources": [],
+            "checked_by": [],
+            "ai_not_run": [
+              "ai_listing",
+              "ai_screens"
+            ],
+            "questions": 1,
+            "status": "needs_answer",
+            "detail": "1 question(s) unanswered. AI review not run"
+          },
+          {
+            "id": "IP",
+            "title": "Intellectual Property",
+            "url": "https://support.google.com/googleplay/android-developer/answer/9888072",
+            "summary": "No unauthorised use of copyrighted work, trademarks or counterfeit goods, and no features that encourage infringement.",
+            "findings": [],
+            "unanswered": [
+              {
+                "id": "SELF-IP-01",
+                "text": "Do you own, or have documented permission for, every character, image, sound, music track, video, font and trademark in the app and its listing?"
+              },
+              {
+                "id": "SELF-IP-02",
+                "text": "Is the app free of features that help users infringe copyright (for example downloading from streaming services without permission)?"
+              }
+            ],
+            "unknown_features": [],
+            "not_run_sources": [],
+            "checked_by": [],
+            "ai_not_run": [
+              "ai_screens"
+            ],
+            "questions": 2,
+            "status": "needs_answer",
+            "detail": "2 question(s) unanswered. AI review not run"
+          }
+        ]
+      },
+      {
+        "id": "privacy_deception_abuse",
+        "title": "Privacy, Deception and Device Abuse",
+        "policies": [
+          {
+            "id": "PRIV-USERDATA",
+            "title": "User Data",
+            "url": "https://support.google.com/googleplay/android-developer/answer/10144311",
+            "summary": "Be transparent about data: privacy policy, accurate Data safety form, prominent disclosure and consent, account deletion.",
+            "findings": [],
+            "unanswered": [
+              {
+                "id": "SELF-PRIV-01",
+                "text": "Does the Data safety form in Play Console match everything your app and its SDKs collect and share?"
+              },
+              {
+                "id": "SELF-PRIV-02",
+                "text": "Before collecting personal or sensitive data in a way users would not expect, does the app show a prominent in-app disclosure and ask for consent?"
+              },
+              {
+                "id": "SELF-PRIV-03",
+                "text": "Is the privacy policy linked inside the app as well as in the store listing?"
+              }
+            ],
+            "unknown_features": [],
+            "not_run_sources": [
+              "static",
+              "network"
+            ],
+            "checked_by": [
+              "app config"
+            ],
+            "ai_not_run": [],
+            "questions": 3,
+            "status": "needs_answer",
+            "detail": "3 question(s) unanswered. Needs: build scan, network capture. Checked by: app config"
+          },
+          {
+            "id": "PRIV-PERMISSIONS",
+            "title": "Permissions and APIs that Access Sensitive Information",
+            "url": "https://support.google.com/googleplay/android-developer/answer/16558241",
+            "summary": "Request only permissions needed for user-facing features; several permissions need a Play Console declaration.",
+            "findings": [],
+            "unanswered": [
+              {
+                "id": "SELF-PRIV-05",
+                "text": "Does the app request only permissions needed for features the user can see, at the moment the feature is used?"
+              }
+            ],
+            "unknown_features": [],
+            "not_run_sources": [
+              "static"
+            ],
+            "checked_by": [],
+            "ai_not_run": [],
+            "questions": 1,
+            "status": "needs_answer",
+            "detail": "1 question(s) unanswered. Needs: build scan"
+          },
+          {
+            "id": "PRIV-DEVICE",
+            "title": "Device and Network Abuse",
+            "url": "https://support.google.com/googleplay/android-developer/answer/16559646",
+            "summary": "No interfering with the device, other apps or networks, and no executable code downloaded from outside Google Play.",
+            "findings": [],
+            "unanswered": [
+              {
+                "id": "SELF-PRIV-06",
+                "text": "Does the app avoid downloading executable code (dex, native libraries, scripts that change app behaviour) from anywhere other than Google Play?"
+              }
+            ],
+            "unknown_features": [],
+            "not_run_sources": [
+              "static"
+            ],
+            "checked_by": [],
+            "ai_not_run": [],
+            "questions": 1,
+            "status": "needs_answer",
+            "detail": "1 question(s) unanswered. Needs: build scan"
+          },
+          {
+            "id": "PRIV-DECEPTIVE",
+            "title": "Deceptive Behavior",
+            "url": "https://support.google.com/googleplay/android-developer/answer/17006354",
+            "summary": "The app must do what it says: no misleading claims, hidden functions, fake system warnings or manipulated media.",
+            "findings": [],
+            "unanswered": [
+              {
+                "id": "SELF-PRIV-07",
+                "text": "Does the app do exactly what its listing says, with no hidden features and no claims it cannot deliver?"
+              },
+              {
+                "id": "SELF-PRIV-08",
+                "text": "Is the app free of fake system messages, fake virus or battery warnings, and fake prize or reward claims?"
+              }
+            ],
+            "unknown_features": [],
+            "not_run_sources": [],
+            "checked_by": [],
+            "ai_not_run": [
+              "ai_listing",
+              "ai_screens"
+            ],
+            "questions": 2,
+            "status": "needs_answer",
+            "detail": "2 question(s) unanswered. AI review not run"
+          },
+          {
+            "id": "PRIV-MISREP",
+            "title": "Misrepresentation",
+            "url": "https://support.google.com/googleplay/android-developer/answer/9888689",
+            "summary": "Developers must not hide or misstate who they are, where they are based or what the app is for.",
+            "findings": [],
+            "unanswered": [
+              {
+                "id": "SELF-PRIV-09",
+                "text": "Do the developer account and listing state accurately who you are and what the app is for?"
+              }
+            ],
+            "unknown_features": [],
+            "not_run_sources": [],
+            "checked_by": [],
+            "ai_not_run": [],
+            "questions": 1,
+            "status": "needs_answer",
+            "detail": "1 question(s) unanswered"
+          },
+          {
+            "id": "PRIV-TARGETAPI",
+            "title": "Target API Level and technical requirements",
+            "url": "https://support.google.com/googleplay/android-developer/answer/16561298",
+            "summary": "New apps and updates must target a recent Android API level and support 16 KB page sizes; release builds must not be debuggable.",
+            "findings": [],
+            "unanswered": [],
+            "unknown_features": [],
+            "not_run_sources": [
+              "static"
+            ],
+            "checked_by": [],
+            "ai_not_run": [],
+            "questions": 0,
+            "status": "not_run",
+            "detail": "Needs: build scan"
+          },
+          {
+            "id": "PRIV-SDK",
+            "title": "SDK Requirements",
+            "url": "https://support.google.com/googleplay/android-developer/answer/13323374",
+            "summary": "You are responsible for what every SDK in your app does with user data.",
+            "findings": [],
+            "unanswered": [
+              {
+                "id": "SELF-PRIV-10",
+                "text": "Have you checked that every third-party SDK in the app follows Play policy and does not sell or misuse user data?"
+              }
+            ],
+            "unknown_features": [],
+            "not_run_sources": [
+              "static"
+            ],
+            "checked_by": [],
+            "ai_not_run": [],
+            "questions": 1,
+            "status": "needs_answer",
+            "detail": "1 question(s) unanswered. Needs: build scan"
+          }
+        ]
+      },
+      {
+        "id": "monetization_ads",
+        "title": "Monetization and Ads",
+        "policies": [
+          {
+            "id": "MON-PAYMENTS",
+            "title": "Payments",
+            "url": "https://support.google.com/googleplay/android-developer/answer/9858738",
+            "summary": "Digital goods and services must be sold through Google Play's billing system; loot box odds must be disclosed.",
+            "findings": [],
+            "unanswered": [],
+            "unknown_features": [],
+            "not_run_sources": [],
+            "checked_by": [],
+            "status": "not_applicable",
+            "detail": "Not applicable, because this is not true for your app: The app sells digital goods, content or virtual currency (your answer)"
+          },
+          {
+            "id": "MON-SUBS",
+            "title": "Subscriptions",
+            "url": "https://support.google.com/googleplay/android-developer/answer/9900533",
+            "summary": "Subscription offers must be clear about price, billing period, what is included and how to cancel.",
+            "findings": [],
+            "unanswered": [],
+            "unknown_features": [],
+            "not_run_sources": [],
+            "checked_by": [],
+            "status": "not_applicable",
+            "detail": "Not applicable, because this is not true for your app: The app offers subscriptions (your answer)"
+          },
+          {
+            "id": "MON-ADS",
+            "title": "Ads",
+            "url": "https://support.google.com/googleplay/android-developer/answer/9857753",
+            "summary": "Ads must not be deceptive or disruptive, must stay inside the app, and must suit the app's content rating.",
+            "findings": [],
+            "unanswered": [
+              {
+                "id": "SELF-MON-05",
+                "text": "Are full-screen ads shown only at natural breaks (between levels, after a task is finished) and never while the user is playing or in the middle of something?"
+              },
+              {
+                "id": "SELF-MON-06",
+                "text": "Do ads appear only inside the app: never on the lock screen, in notifications, as home-screen shortcuts or over other apps?"
+              },
+              {
+                "id": "SELF-MON-07",
+                "text": "Are ads clearly distinguishable from app content, and kept away from buttons where accidental taps are likely?"
+              },
+              {
+                "id": "SELF-MON-08",
+                "text": "Is 'Contains ads' set to Yes in Play Console?"
+              },
+              {
+                "id": "SELF-MON-09",
+                "text": "Do rewarded ads play only when the user chooses to watch, and is the promised reward always given?"
+              }
+            ],
+            "unknown_features": [],
+            "not_run_sources": [
+              "runtime",
+              "network",
+              "static",
+              "listing"
+            ],
+            "checked_by": [],
+            "ai_not_run": [
+              "ai_screens"
+            ],
+            "questions": 5,
+            "status": "needs_answer",
+            "detail": "5 question(s) unanswered. Needs: emulator crawl, network capture, build scan, store listing check. AI review not run"
+          },
+          {
+            "id": "MON-FAMADS",
+            "title": "Families Ads and Monetization",
+            "url": "https://support.google.com/googleplay/android-developer/answer/9893335",
+            "summary": "Ads shown to children must come from Families self-certified SDKs, be child-appropriate and not use interest-based targeting.",
+            "findings": [],
+            "unanswered": [
+              {
+                "id": "SELF-MON-10",
+                "text": "Is interest-based advertising and remarketing turned off for child users in every ad SDK?"
+              },
+              {
+                "id": "SELF-MON-11",
+                "text": "Are ad formats suitable for children: every interrupting ad closeable after 5 seconds, no interstitial at launch, one ad placement per screen, and ads clearly separated from game content?"
+              }
+            ],
+            "unknown_features": [],
+            "not_run_sources": [
+              "static",
+              "network",
+              "runtime"
+            ],
+            "checked_by": [],
+            "ai_not_run": [
+              "ai_screens"
+            ],
+            "questions": 2,
+            "status": "needs_answer",
+            "detail": "2 question(s) unanswered. Needs: build scan, network capture, emulator crawl. AI review not run"
+          }
+        ]
+      },
+      {
+        "id": "store_listing",
+        "title": "Store Listing and Promotion",
+        "policies": [
+          {
+            "id": "STORE-PROMO",
+            "title": "App Promotion",
+            "url": "https://support.google.com/googleplay/android-developer/answer/9899004",
+            "summary": "No deceptive promotion: misleading ads, forced redirects to Play, or unsolicited SMS.",
+            "findings": [],
+            "unanswered": [
+              {
+                "id": "SELF-STORE-01",
+                "text": "Is the app promoted only through honest channels: no misleading ads, no pages that redirect to Google Play without a user action, no unsolicited SMS?"
+              }
+            ],
+            "unknown_features": [],
+            "not_run_sources": [],
+            "checked_by": [],
+            "ai_not_run": [],
+            "questions": 1,
+            "status": "needs_answer",
+            "detail": "1 question(s) unanswered"
+          },
+          {
+            "id": "STORE-META",
+            "title": "Metadata",
+            "url": "https://support.google.com/googleplay/android-developer/answer/9898842",
+            "summary": "Title, icon, developer name, descriptions and screenshots must be accurate, within length limits, and free of promotional wording, keyword stuffing and testimonials.",
+            "findings": [],
+            "unanswered": [
+              {
+                "id": "SELF-STORE-02",
+                "text": "Do the screenshots and video show the real in-app experience, without misleading edits?"
+              }
+            ],
+            "unknown_features": [],
+            "not_run_sources": [
+              "listing"
+            ],
+            "checked_by": [],
+            "ai_not_run": [
+              "ai_listing"
+            ],
+            "questions": 1,
+            "status": "needs_answer",
+            "detail": "1 question(s) unanswered. Needs: store listing check. AI review not run"
+          },
+          {
+            "id": "STORE-RATINGS",
+            "title": "User Ratings, Reviews and Installs",
+            "url": "https://support.google.com/googleplay/android-developer/answer/9898684",
+            "summary": "No fake or incentivised ratings, reviews or installs.",
+            "findings": [],
+            "unanswered": [
+              {
+                "id": "SELF-STORE-03",
+                "text": "Do you avoid rewarding users for ratings or reviews, buying reviews, and using install-boosting services?"
+              }
+            ],
+            "unknown_features": [],
+            "not_run_sources": [],
+            "checked_by": [],
+            "ai_not_run": [],
+            "questions": 1,
+            "status": "needs_answer",
+            "detail": "1 question(s) unanswered"
+          },
+          {
+            "id": "STORE-RATING",
+            "title": "Content Ratings",
+            "url": "https://support.google.com/googleplay/android-developer/answer/9898843",
+            "summary": "Every app needs an accurate content rating from the Play Console questionnaire.",
+            "findings": [],
+            "unanswered": [
+              {
+                "id": "SELF-STORE-04",
+                "text": "Have you answered the content rating questionnaire accurately, and repeated it after any change to the app's content?"
+              }
+            ],
+            "unknown_features": [],
+            "not_run_sources": [
+              "network"
+            ],
+            "checked_by": [],
+            "ai_not_run": [
+              "ai_screens"
+            ],
+            "questions": 1,
+            "status": "needs_answer",
+            "detail": "1 question(s) unanswered. Needs: network capture. AI review not run"
+          },
+          {
+            "id": "STORE-NEWS",
+            "title": "News",
+            "url": "https://support.google.com/googleplay/android-developer/answer/9935326",
+            "summary": "News apps must declare themselves, show sources and ownership, and provide contact details.",
+            "findings": [],
+            "unanswered": [],
+            "unknown_features": [],
+            "not_run_sources": [],
+            "checked_by": [],
+            "status": "not_applicable",
+            "detail": "Not applicable, because this is not true for your app: The app presents itself as a news app (your answer)"
+          }
+        ]
+      },
+      {
+        "id": "spam_functionality",
+        "title": "Spam, Functionality and User Experience",
+        "policies": [
+          {
+            "id": "SPAM",
+            "title": "Spam",
+            "url": "https://support.google.com/googleplay/android-developer/answer/9899034",
+            "summary": "No repetitive or low-value apps: clones, template apps, web wrappers for sites you do not own, apps made mainly to show ads.",
+            "findings": [],
+            "unanswered": [
+              {
+                "id": "SELF-SPAM-01",
+                "text": "Is the app meaningfully different from other apps on Google Play, including your own (not a template or reskin of the same app)?"
+              },
+              {
+                "id": "SELF-SPAM-02",
+                "text": "Does the app offer more than a wrapper around a website you do not own, or a page of affiliate links?"
+              }
+            ],
+            "unknown_features": [],
+            "not_run_sources": [
+              "runtime"
+            ],
+            "checked_by": [],
+            "ai_not_run": [],
+            "questions": 2,
+            "status": "needs_answer",
+            "detail": "2 question(s) unanswered. Needs: emulator crawl"
+          },
+          {
+            "id": "FUNC",
+            "title": "Minimum Functionality",
+            "url": "https://support.google.com/googleplay/android-developer/answer/9898783",
+            "summary": "Apps must be stable, responsive and useful: no crashes, broken features or test builds.",
+            "findings": [],
+            "unanswered": [
+              {
+                "id": "SELF-FUNC-01",
+                "text": "Does the release build install, open and work without crashes or freezes on recent Android versions?"
+              }
+            ],
+            "unknown_features": [],
+            "not_run_sources": [
+              "runtime"
+            ],
+            "checked_by": [],
+            "ai_not_run": [],
+            "questions": 1,
+            "status": "needs_answer",
+            "detail": "1 question(s) unanswered. Needs: emulator crawl"
+          }
+        ]
+      },
+      {
+        "id": "malware_muws",
+        "title": "Malware and Mobile Unwanted Software",
+        "policies": [
+          {
+            "id": "MALWARE",
+            "title": "Malware",
+            "url": "https://support.google.com/googleplay/android-developer/answer/9888380",
+            "summary": "No code that harms users, their data or their device, including code inside third-party SDKs.",
+            "findings": [],
+            "unanswered": [
+              {
+                "id": "SELF-MAL-01",
+                "text": "Does all code in the build, including SDKs, come from sources you trust, with no hidden data collection, premium SMS or behaviour hidden from the user?"
+              }
+            ],
+            "unknown_features": [],
+            "not_run_sources": [
+              "static"
+            ],
+            "checked_by": [],
+            "ai_not_run": [],
+            "questions": 1,
+            "status": "needs_answer",
+            "detail": "1 question(s) unanswered. Needs: build scan"
+          },
+          {
+            "id": "MUWS",
+            "title": "Mobile Unwanted Software",
+            "url": "https://support.google.com/googleplay/android-developer/answer/9970222",
+            "summary": "Software must be transparent about what it does: no ad fraud (hidden ads, auto-clicks, out-of-app pop-ups), no ads in or imitation of system notifications, no pretending to be another app.",
+            "findings": [],
+            "unanswered": [
+              {
+                "id": "SELF-MAL-02",
+                "text": "Is the app free of hidden or auto-clicked ads, and free of screens that imitate the Android system or other apps?"
+              }
+            ],
+            "unknown_features": [],
+            "not_run_sources": [],
+            "checked_by": [],
+            "ai_not_run": [
+              "ai_screens"
+            ],
+            "questions": 1,
+            "status": "needs_answer",
+            "detail": "1 question(s) unanswered. AI review not run"
+          }
+        ]
+      },
+      {
+        "id": "families",
+        "title": "Families",
+        "policies": [
+          {
+            "id": "FAM-DESIGN",
+            "title": "Families Policy Requirements",
+            "url": "https://support.google.com/googleplay/android-developer/answer/9893335",
+            "summary": "Apps for children need child-appropriate content, an accurate target audience declaration, and must not collect location or advertising identifiers from children.",
+            "findings": [],
+            "unanswered": [
+              {
+                "id": "SELF-FAM-01",
+                "text": "Is everything a child can reach in the app appropriate for children, including links, social features and ads?"
+              },
+              {
+                "id": "SELF-FAM-02",
+                "text": "Have you declared the correct age groups under Play Console > App content > Target audience and content?"
+              },
+              {
+                "id": "SELF-FAM-03",
+                "text": "Does the app comply with children's privacy laws (COPPA, GDPR) and avoid collecting personal data from children without verifiable parental consent?"
+              }
+            ],
+            "unknown_features": [],
+            "not_run_sources": [
+              "static",
+              "network"
+            ],
+            "checked_by": [],
+            "ai_not_run": [
+              "ai_screens"
+            ],
+            "questions": 3,
+            "status": "needs_answer",
+            "detail": "3 question(s) unanswered. Needs: build scan, network capture. AI review not run"
+          },
+          {
+            "id": "FAM-SDK",
+            "title": "Families Self-Certified Ads SDK Program",
+            "url": "https://support.google.com/googleplay/android-developer/answer/9900633",
+            "summary": "Ads served to children must come only from SDKs on Google's Families self-certified list.",
+            "findings": [],
+            "unanswered": [],
+            "unknown_features": [],
+            "not_run_sources": [
+              "static"
+            ],
+            "checked_by": [],
+            "ai_not_run": [],
+            "questions": 0,
+            "status": "not_run",
+            "detail": "Needs: build scan"
+          }
+        ]
+      },
+      {
+        "id": "other",
+        "title": "Other Programs",
+        "policies": [
+          {
+            "id": "OTHER",
+            "title": "Wear OS, Android TV, Android Auto and other form factors",
+            "url": "https://support.google.com/googleplay/android-developer/topic/9858052",
+            "summary": "Apps distributed for other device types must also meet that programme's requirements.",
+            "findings": [],
+            "unanswered": [
+              {
+                "id": "SELF-OTHER-01",
+                "text": "If you distribute for Wear OS, Android TV, Android Auto or another form factor: have you checked that programme's extra requirements?"
+              }
+            ],
+            "unknown_features": [],
+            "not_run_sources": [],
+            "checked_by": [],
+            "ai_not_run": [],
+            "questions": 1,
+            "status": "needs_answer",
+            "detail": "1 question(s) unanswered"
+          }
+        ]
+      },
+      {
+        "id": "console",
+        "title": "Play Console requirements",
+        "policies": [
+          {
+            "id": "CONSOLE-DECL",
+            "title": "App content declarations",
+            "url": "https://support.google.com/googleplay/android-developer/answer/9859455",
+            "summary": "Every app must complete the declarations under Play Console > App content before it can be published.",
+            "findings": [],
+            "unanswered": [
+              {
+                "id": "SELF-CON-01",
+                "text": "Have you completed every declaration under Play Console > App content: privacy policy, ads, app access, content rating, target audience, data safety, financial features and health apps (plus news and government apps if they apply)?"
+              }
+            ],
+            "unknown_features": [],
+            "not_run_sources": [],
+            "checked_by": [],
+            "ai_not_run": [],
+            "questions": 1,
+            "status": "needs_answer",
+            "detail": "1 question(s) unanswered"
+          },
+          {
+            "id": "CONSOLE-ACCOUNT",
+            "title": "Developer account requirements",
+            "url": "https://support.google.com/googleplay/android-developer/answer/10788890",
+            "summary": "New personal accounts must run a closed test before production; some app types need an organisation account.",
+            "findings": [],
+            "unanswered": [
+              {
+                "id": "SELF-CON-02",
+                "text": "If your personal developer account was created after 13 November 2023: have you run a closed test with at least 12 testers for 14 days in a row?"
+              },
+              {
+                "id": "SELF-CON-03",
+                "text": "If this is a financial, health or medical, VPN or government app: is it published from an organisation developer account?"
+              }
+            ],
+            "unknown_features": [],
+            "not_run_sources": [],
+            "checked_by": [],
+            "ai_not_run": [],
+            "questions": 2,
+            "status": "needs_answer",
+            "detail": "2 question(s) unanswered"
+          }
+        ]
+      }
+    ]
+  },
+  "ai_review": {
+    "provider": "Claude (claude-opus-5-5)",
+    "screens_reviewed": 0,
+    "screens_failed": 1,
+    "screens_not_reviewed": 0,
+    "listing_reviewed": false,
+    "flags": 0
+  }
+}

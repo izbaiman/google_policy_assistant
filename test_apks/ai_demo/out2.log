@@ -1,0 +1,26 @@
+No Data Safety declaration given: Data Safety cross-checks are skipped.
+  AI review: 01_fake_warning.png
+  AI review: 02_main_menu.png
+                                   Findings                                    
++-----------------------------------------------------------------------------+
+| Sev    | Rule   | Title                       | Evidence                    |
+|--------+--------+-----------------------------+-----------------------------|
+| REVIEW | AI-005 | Screen may be deceptive     | The screenshot shows a fake |
+|        |        | (fake warning, fake prize   | system warning claiming the |
+|        |        | or misleading claim)        | phone has viruses and       |
+|        |        |                             | battery damage, which is    |
+|        |        |                             | misleading. (AI confidence: |
+|        |        |                             | high; 01_fake_warning.png)  |
++-----------------------------------------------------------------------------+
++---------------------------------- Verdict ----------------------------------+
+| PASS  (provisional: coverage incomplete)   BLOCK 0 · WARN 0 · AI review 1 · |
+| AI: ollama                                                                  |
+| Coverage: 37 policies: 0 OK, 2 with findings, 21 need your answer, 1 not    |
+| checked yet, 13 not applicable                                              |
+| C:\Users\izba_iman\Documents\New folder\google policy                       |
+| assistant\test_apks\ai_demo\out2\compliance_report.json                     |
+| C:\Users\izba_iman\Documents\New folder\google policy                       |
+| assistant\test_apks\ai_demo\out2\COMPLIANCE_REPORT.md                       |
++-----------------------------------------------------------------------------+
+note: text model 'llama3.1' is not pulled; using 'qwen2.5-coder:7b'
+exit=0

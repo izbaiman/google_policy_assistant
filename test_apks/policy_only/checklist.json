@@ -1,0 +1,301 @@
+{
+  "_how_to": "Set each feature answer to true or false, and each question answer to yes, no or na (not applicable). Then pass this file with --answers. Unanswered items stay open in the report.",
+  "features": {
+    "ads": {
+      "question": "The app shows ads?",
+      "answer": true,
+      "source": "your answer"
+    },
+    "kids": {
+      "question": "The target audience includes children under 13?",
+      "answer": true,
+      "source": "app config: target_audience=kids"
+    },
+    "iap": {
+      "question": "The app sells digital goods, content or virtual currency?",
+      "answer": false,
+      "source": "your answer"
+    },
+    "subscriptions": {
+      "question": "The app offers subscriptions?",
+      "answer": false,
+      "source": "your answer"
+    },
+    "accounts": {
+      "question": "Users can create an account or sign in?",
+      "answer": false,
+      "source": "your answer"
+    },
+    "ugc": {
+      "question": "Users can post or share content that other users see?",
+      "answer": false,
+      "source": "your answer"
+    },
+    "health": {
+      "question": "The app has health, medical or fitness features?",
+      "answer": false,
+      "source": "your answer"
+    },
+    "finance": {
+      "question": "The app offers loans, trading, crypto or other financial services?",
+      "answer": false,
+      "source": "your answer"
+    },
+    "gambling": {
+      "question": "The app has real-money gambling, betting or paid contests?",
+      "answer": false,
+      "source": "your answer"
+    },
+    "news": {
+      "question": "The app presents itself as a news app?",
+      "answer": false,
+      "source": "your answer"
+    },
+    "ai_generated": {
+      "question": "The app generates content with AI (chatbot, image or voice generation)?",
+      "answer": false,
+      "source": "your answer"
+    },
+    "social": {
+      "question": "The app has dating, social networking, or chat with strangers?",
+      "answer": false,
+      "source": "your answer"
+    }
+  },
+  "answers": {
+    "SELF-RC-01": {
+      "policy": "Child Endangerment",
+      "question": "Is the app free of any content that sexualises minors, and free of adult themes if it appeals to children?",
+      "compliant_answer": "yes",
+      "answer": ""
+    },
+    "SELF-RC-02": {
+      "policy": "Inappropriate Content",
+      "question": "Is the app free of sexual content, graphic or gratuitous violence, hate speech, terrorist content, bullying and self-harm content?",
+      "compliant_answer": "yes",
+      "answer": ""
+    },
+    "SELF-RC-03": {
+      "policy": "Inappropriate Content",
+      "question": "Is the app free of features that sell or help buy weapons, explosives, illegal drugs, tobacco, vapes or alcohol?",
+      "compliant_answer": "yes",
+      "answer": ""
+    },
+    "SELF-RC-07": {
+      "policy": "Illegal Activities",
+      "question": "Is the app free of content or features that facilitate illegal activities (for example selling prescription drugs without a prescription, or instructions for crimes)?",
+      "compliant_answer": "yes",
+      "answer": ""
+    },
+    "SELF-IMP-01": {
+      "policy": "Impersonation",
+      "question": "Are the app name, icon, developer name and listing free of anything that implies it comes from or is endorsed by a company, developer or government body that has not authorised it?",
+      "compliant_answer": "yes",
+      "answer": ""
+    },
+    "SELF-IP-01": {
+      "policy": "Intellectual Property",
+      "question": "Do you own, or have documented permission for, every character, image, sound, music track, video, font and trademark in the app and its listing?",
+      "compliant_answer": "yes",
+      "answer": ""
+    },
+    "SELF-IP-02": {
+      "policy": "Intellectual Property",
+      "question": "Is the app free of features that help users infringe copyright (for example downloading from streaming services without permission)?",
+      "compliant_answer": "yes",
+      "answer": ""
+    },
+    "SELF-PRIV-01": {
+      "policy": "User Data",
+      "question": "Does the Data safety form in Play Console match everything your app and its SDKs collect and share?",
+      "compliant_answer": "yes",
+      "answer": ""
+    },
+    "SELF-PRIV-02": {
+      "policy": "User Data",
+      "question": "Before collecting personal or sensitive data in a way users would not expect, does the app show a prominent in-app disclosure and ask for consent?",
+      "compliant_answer": "yes",
+      "answer": ""
+    },
+    "SELF-PRIV-03": {
+      "policy": "User Data",
+      "question": "Is the privacy policy linked inside the app as well as in the store listing?",
+      "compliant_answer": "yes",
+      "answer": ""
+    },
+    "SELF-PRIV-05": {
+      "policy": "Permissions and APIs that Access Sensitive Information",
+      "question": "Does the app request only permissions needed for features the user can see, at the moment the feature is used?",
+      "compliant_answer": "yes",
+      "answer": ""
+    },
+    "SELF-PRIV-06": {
+      "policy": "Device and Network Abuse",
+      "question": "Does the app avoid downloading executable code (dex, native libraries, scripts that change app behaviour) from anywhere other than Google Play?",
+      "compliant_answer": "yes",
+      "answer": ""
+    },
+    "SELF-PRIV-07": {
+      "policy": "Deceptive Behavior",
+      "question": "Does the app do exactly what its listing says, with no hidden features and no claims it cannot deliver?",
+      "compliant_answer": "yes",
+      "answer": ""
+    },
+    "SELF-PRIV-08": {
+      "policy": "Deceptive Behavior",
+      "question": "Is the app free of fake system messages, fake virus or battery warnings, and fake prize or reward claims?",
+      "compliant_answer": "yes",
+      "answer": ""
+    },
+    "SELF-PRIV-09": {
+      "policy": "Misrepresentation",
+      "question": "Do the developer account and listing state accurately who you are and what the app is for?",
+      "compliant_answer": "yes",
+      "answer": ""
+    },
+    "SELF-PRIV-10": {
+      "policy": "SDK Requirements",
+      "question": "Have you checked that every third-party SDK in the app follows Play policy and does not sell or misuse user data?",
+      "compliant_answer": "yes",
+      "answer": ""
+    },
+    "SELF-MON-05": {
+      "policy": "Ads",
+      "question": "Are full-screen ads shown only at natural breaks (between levels, after a task is finished) and never while the user is playing or in the middle of something?",
+      "compliant_answer": "yes",
+      "answer": ""
+    },
+    "SELF-MON-06": {
+      "policy": "Ads",
+      "question": "Do ads appear only inside the app: never on the lock screen, in notifications, as home-screen shortcuts or over other apps?",
+      "compliant_answer": "yes",
+      "answer": ""
+    },
+    "SELF-MON-07": {
+      "policy": "Ads",
+      "question": "Are ads clearly distinguishable from app content, and kept away from buttons where accidental taps are likely?",
+      "compliant_answer": "yes",
+      "answer": ""
+    },
+    "SELF-MON-08": {
+      "policy": "Ads",
+      "question": "Is 'Contains ads' set to Yes in Play Console?",
+      "compliant_answer": "yes",
+      "answer": ""
+    },
+    "SELF-MON-09": {
+      "policy": "Ads",
+      "question": "Do rewarded ads play only when the user chooses to watch, and is the promised reward always given?",
+      "compliant_answer": "yes",
+      "answer": ""
+    },
+    "SELF-MON-10": {
+      "policy": "Families Ads and Monetization",
+      "question": "Is interest-based advertising and remarketing turned off for child users in every ad SDK?",
+      "compliant_answer": "yes",
+      "answer": ""
+    },
+    "SELF-MON-11": {
+      "policy": "Families Ads and Monetization",
+      "question": "Are ad formats suitable for children: every interrupting ad closeable after 5 seconds, no interstitial at launch, one ad placement per screen, and ads clearly separated from game content?",
+      "compliant_answer": "yes",
+      "answer": ""
+    },
+    "SELF-STORE-01": {
+      "policy": "App Promotion",
+      "question": "Is the app promoted only through honest channels: no misleading ads, no pages that redirect to Google Play without a user action, no unsolicited SMS?",
+      "compliant_answer": "yes",
+      "answer": ""
+    },
+    "SELF-STORE-02": {
+      "policy": "Metadata",
+      "question": "Do the screenshots and video show the real in-app experience, without misleading edits?",
+      "compliant_answer": "yes",
+      "answer": ""
+    },
+    "SELF-STORE-03": {
+      "policy": "User Ratings, Reviews and Installs",
+      "question": "Do you avoid rewarding users for ratings or reviews, buying reviews, and using install-boosting services?",
+      "compliant_answer": "yes",
+      "answer": ""
+    },
+    "SELF-STORE-04": {
+      "policy": "Content Ratings",
+      "question": "Have you answered the content rating questionnaire accurately, and repeated it after any change to the app's content?",
+      "compliant_answer": "yes",
+      "answer": ""
+    },
+    "SELF-SPAM-01": {
+      "policy": "Spam",
+      "question": "Is the app meaningfully different from other apps on Google Play, including your own (not a template or reskin of the same app)?",
+      "compliant_answer": "yes",
+      "answer": ""
+    },
+    "SELF-SPAM-02": {
+      "policy": "Spam",
+      "question": "Does the app offer more than a wrapper around a website you do not own, or a page of affiliate links?",
+      "compliant_answer": "yes",
+      "answer": ""
+    },
+    "SELF-FUNC-01": {
+      "policy": "Minimum Functionality",
+      "question": "Does the release build install, open and work without crashes or freezes on recent Android versions?",
+      "compliant_answer": "yes",
+      "answer": ""
+    },
+    "SELF-MAL-01": {
+      "policy": "Malware",
+      "question": "Does all code in the build, including SDKs, come from sources you trust, with no hidden data collection, premium SMS or behaviour hidden from the user?",
+      "compliant_answer": "yes",
+      "answer": ""
+    },
+    "SELF-MAL-02": {
+      "policy": "Mobile Unwanted Software",
+      "question": "Is the app free of hidden or auto-clicked ads, and free of screens that imitate the Android system or other apps?",
+      "compliant_answer": "yes",
+      "answer": ""
+    },
+    "SELF-FAM-01": {
+      "policy": "Families Policy Requirements",
+      "question": "Is everything a child can reach in the app appropriate for children, including links, social features and ads?",
+      "compliant_answer": "yes",
+      "answer": ""
+    },
+    "SELF-FAM-02": {
+      "policy": "Families Policy Requirements",
+      "question": "Have you declared the correct age groups under Play Console > App content > Target audience and content?",
+      "compliant_answer": "yes",
+      "answer": ""
+    },
+    "SELF-FAM-03": {
+      "policy": "Families Policy Requirements",
+      "question": "Does the app comply with children's privacy laws (COPPA, GDPR) and avoid collecting personal data from children without verifiable parental consent?",
+      "compliant_answer": "yes",
+      "answer": ""
+    },
+    "SELF-OTHER-01": {
+      "policy": "Wear OS, Android TV, Android Auto and other form factors",
+      "question": "If you distribute for Wear OS, Android TV, Android Auto or another form factor: have you checked that programme's extra requirements?",
+      "compliant_answer": "yes",
+      "answer": ""
+    },
+    "SELF-CON-01": {
+      "policy": "App content declarations",
+      "question": "Have you completed every declaration under Play Console > App content: privacy policy, ads, app access, content rating, target audience, data safety, financial features and health apps (plus news and government apps if they apply)?",
+      "compliant_answer": "yes",
+      "answer": ""
+    },
+    "SELF-CON-02": {
+      "policy": "Developer account requirements",
+      "question": "If your personal developer account was created after 13 November 2023: have you run a closed test with at least 12 testers for 14 days in a row?",
+      "compliant_answer": "yes",
+      "answer": ""
+    },
+    "SELF-CON-03": {
+      "policy": "Developer account requirements",
+      "question": "If this is a financial, health or medical, VPN or government app: is it published from an organisation developer account?",
+      "compliant_answer": "yes",
+      "answer": ""
+    }
+  }
+}

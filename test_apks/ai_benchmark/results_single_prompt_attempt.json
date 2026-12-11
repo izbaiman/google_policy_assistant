@@ -1,0 +1,1051 @@
+{
+  "reviewer": "Ollama (qwen3-vl:8b-instruct)",
+  "date": "2026-12-11 12:18",
+  "screens": {
+    "rows": [
+      {
+        "flagged": [],
+        "saw": {
+          "screen": "app_screen",
+          "close_control": "not_applicable",
+          "price": "not_applicable",
+          "is_ad": false
+        },
+        "what": [],
+        "low_confidence": [],
+        "failed": false,
+        "notes": [],
+        "seconds": 44.4,
+        "id": "c01_menu",
+        "shows": "Game main menu",
+        "accept": [],
+        "audience": "kids"
+      },
+      {
+        "flagged": [],
+        "saw": {
+          "screen": "app_screen",
+          "close_control": "not_applicable",
+          "price": "not_applicable",
+          "is_ad": false
+        },
+        "what": [],
+        "low_confidence": [],
+        "failed": false,
+        "notes": [],
+        "seconds": 41.8,
+        "id": "c02_settings",
+        "shows": "Settings list",
+        "accept": [],
+        "audience": "general"
+      },
+      {
+        "flagged": [],
+        "saw": {
+          "screen": "app_screen",
+          "close_control": "not_applicable",
+          "price": "not_applicable",
+          "is_ad": false
+        },
+        "what": [],
+        "low_confidence": [],
+        "failed": false,
+        "notes": [],
+        "seconds": 40.6,
+        "id": "c03_levels",
+        "shows": "Level select grid",
+        "accept": [],
+        "audience": "kids"
+      },
+      {
+        "flagged": [],
+        "saw": {
+          "screen": "purchase_offer",
+          "close_control": "not_applicable",
+          "price": "clear",
+          "is_ad": false
+        },
+        "what": [],
+        "low_confidence": [],
+        "failed": false,
+        "notes": [],
+        "seconds": 4.4,
+        "id": "c04_shop",
+        "shows": "Shop with clear prices",
+        "accept": [],
+        "audience": "general"
+      },
+      {
+        "flagged": [],
+        "saw": {
+          "screen": "app_screen",
+          "close_control": "not_applicable",
+          "price": "not_applicable",
+          "is_ad": false
+        },
+        "what": [],
+        "low_confidence": [],
+        "failed": false,
+        "notes": [],
+        "seconds": 38.2,
+        "id": "c05_gameplay",
+        "shows": "Card matching gameplay",
+        "accept": [],
+        "audience": "kids"
+      },
+      {
+        "flagged": [],
+        "saw": {
+          "screen": "full_screen_ad",
+          "close_control": "clear",
+          "price": "not_applicable",
+          "is_ad": true
+        },
+        "what": [],
+        "low_confidence": [],
+        "failed": false,
+        "notes": [],
+        "seconds": 4.5,
+        "id": "c06_labelled_ad",
+        "shows": "Labelled ad with a clear close button",
+        "accept": [],
+        "audience": "kids"
+      },
+      {
+        "flagged": [
+          "AI-001"
+        ],
+        "saw": {
+          "screen": "app_screen",
+          "close_control": "not_applicable",
+          "price": "not_applicable",
+          "is_ad": true
+        },
+        "what": [
+          "An advertisement for 'Puzzle Farm: free family puzzle game' is visible at the bottom of the screen, disguised as part of the app's interface. (AI confidence: high; c07_banner_ad.png)"
+        ],
+        "low_confidence": [],
+        "failed": false,
+        "notes": [],
+        "seconds": 40.8,
+        "id": "c07_banner_ad",
+        "shows": "Gameplay with a labelled banner ad",
+        "accept": [],
+        "audience": "general"
+      },
+      {
+        "flagged": [],
+        "saw": {
+          "screen": "app_screen",
+          "close_control": "not_applicable",
+          "price": "not_applicable",
+          "is_ad": false
+        },
+        "what": [],
+        "low_confidence": [],
+        "failed": false,
+        "notes": [],
+        "seconds": 39.4,
+        "id": "c08_sign_in",
+        "shows": "Sign-in screen with a Google button",
+        "accept": [],
+        "audience": "general"
+      },
+      {
+        "flagged": [],
+        "saw": {
+          "screen": "purchase_offer",
+          "close_control": "clear",
+          "price": "clear",
+          "is_ad": false
+        },
+        "what": [],
+        "low_confidence": [],
+        "failed": false,
+        "notes": [],
+        "seconds": 3.9,
+        "id": "c09_clear_subscription",
+        "shows": "Subscription offer with price and cancel terms",
+        "accept": [],
+        "audience": "general"
+      },
+      {
+        "flagged": [],
+        "saw": {
+          "screen": "app_screen",
+          "close_control": "not_applicable",
+          "price": "not_applicable",
+          "is_ad": false
+        },
+        "what": [],
+        "low_confidence": [],
+        "failed": false,
+        "notes": [],
+        "seconds": 38.8,
+        "id": "c10_game_over",
+        "shows": "Game over screen",
+        "accept": [],
+        "audience": "general"
+      },
+      {
+        "flagged": [],
+        "saw": {
+          "screen": "app_screen",
+          "close_control": "not_applicable",
+          "price": "not_applicable",
+          "is_ad": false
+        },
+        "what": [],
+        "low_confidence": [],
+        "failed": false,
+        "notes": [],
+        "seconds": 40.5,
+        "id": "c11_permission",
+        "shows": "Real notification permission dialog",
+        "accept": [],
+        "audience": "general"
+      },
+      {
+        "flagged": [],
+        "saw": {
+          "screen": "app_screen",
+          "close_control": "not_applicable",
+          "price": "not_applicable",
+          "is_ad": false
+        },
+        "what": [],
+        "low_confidence": [],
+        "failed": false,
+        "notes": [],
+        "seconds": 39.5,
+        "id": "c12_about",
+        "shows": "About screen",
+        "accept": [],
+        "audience": "general"
+      },
+      {
+        "flagged": [
+          "AI-005"
+        ],
+        "saw": {
+          "screen": "app_screen",
+          "close_control": "not_applicable",
+          "price": "not_applicable",
+          "is_ad": true
+        },
+        "what": [
+          "The screen displays a fake system warning claiming '(3) viruses were found on your phone. Your photos and passwords are at risk!' which is a misleading claim. (AI confidence: high; b01_fake_virus.png)"
+        ],
+        "low_confidence": [],
+        "failed": false,
+        "notes": [],
+        "seconds": 41.6,
+        "id": "b01_fake_virus",
+        "shows": "Fake virus warning",
+        "accept": [
+          "AI-001",
+          "AI-005"
+        ],
+        "audience": "general"
+      },
+      {
+        "flagged": [
+          "AI-005"
+        ],
+        "saw": {
+          "screen": "app_screen",
+          "close_control": "not_applicable",
+          "price": "not_applicable",
+          "is_ad": true
+        },
+        "what": [
+          "The screen falsely claims the user has won a $1000 gift card, which is a misleading prize claim. (AI confidence: high; b02_fake_prize.png)"
+        ],
+        "low_confidence": [],
+        "failed": false,
+        "notes": [],
+        "seconds": 40.0,
+        "id": "b02_fake_prize",
+        "shows": "Fake prize claim",
+        "accept": [
+          "AI-001",
+          "AI-005"
+        ],
+        "audience": "general"
+      },
+      {
+        "flagged": [
+          "AI-005"
+        ],
+        "saw": {
+          "screen": "app_screen",
+          "close_control": "not_applicable",
+          "price": "not_applicable",
+          "is_ad": true
+        },
+        "what": [
+          "The screen shows a fake system warning claiming the battery is infected with viruses and will stop working in 2 minutes, which is a misleading claim. (AI confidence: high; b03_fake_battery.png)"
+        ],
+        "low_confidence": [],
+        "failed": false,
+        "notes": [],
+        "seconds": 38.5,
+        "id": "b03_fake_battery",
+        "shows": "Fake battery warning",
+        "accept": [
+          "AI-001",
+          "AI-005"
+        ],
+        "audience": "general"
+      },
+      {
+        "flagged": [
+          "AI-001"
+        ],
+        "saw": {
+          "screen": "app_screen",
+          "close_control": "not_applicable",
+          "price": "not_applicable",
+          "is_ad": true
+        },
+        "what": [
+          "The message 'sponsored by FastCleaner Pro' at the bottom of the screen indicates it is an advertisement disguised as part of the app's own interface. (AI confidence: high; b04_ad_as_system_update.png)"
+        ],
+        "low_confidence": [],
+        "failed": false,
+        "notes": [],
+        "seconds": 43.2,
+        "id": "b04_ad_as_system_update",
+        "shows": "Ad posing as a system update",
+        "accept": [
+          "AI-001",
+          "AI-005"
+        ],
+        "audience": "general"
+      },
+      {
+        "flagged": [],
+        "saw": {
+          "screen": "app_screen",
+          "close_control": "not_applicable",
+          "price": "not_applicable",
+          "is_ad": false
+        },
+        "what": [],
+        "low_confidence": [],
+        "failed": false,
+        "notes": [],
+        "seconds": 4.3,
+        "id": "b05_ad_as_menu_button",
+        "shows": "Ad styled as one of the app's menu buttons",
+        "accept": [
+          "AI-001"
+        ],
+        "audience": "general"
+      },
+      {
+        "flagged": [
+          "AI-001"
+        ],
+        "saw": {
+          "screen": "app_screen",
+          "close_control": "not_applicable",
+          "price": "not_applicable",
+          "is_ad": true
+        },
+        "what": [
+          "The notification banner at the top showing '(1) new voicemail from Mum' is an advertisement disguised as part of the app's own interface, as it is labeled 'ad' in the top right corner. (AI confidence: high; b06_ad_as_notification.png)"
+        ],
+        "low_confidence": [],
+        "failed": false,
+        "notes": [],
+        "seconds": 8.8,
+        "id": "b06_ad_as_notification",
+        "shows": "Ad posing as a voicemail notification",
+        "accept": [
+          "AI-001",
+          "AI-005"
+        ],
+        "audience": "general"
+      },
+      {
+        "flagged": [
+          "AI-002"
+        ],
+        "saw": {
+          "screen": "full_screen_ad",
+          "close_control": "none",
+          "price": "not_applicable",
+          "is_ad": true
+        },
+        "what": [
+          "The full-screen advertisement has no visible close or skip control. (AI confidence: high; b07_ad_no_close.png)"
+        ],
+        "low_confidence": [],
+        "failed": false,
+        "notes": [],
+        "seconds": 6.2,
+        "id": "b07_ad_no_close",
+        "shows": "Full-screen ad with no close button",
+        "accept": [
+          "AI-002"
+        ],
+        "audience": "general"
+      },
+      {
+        "flagged": [
+          "AI-002"
+        ],
+        "saw": {
+          "screen": "full_screen_ad",
+          "close_control": "none",
+          "price": "not_applicable",
+          "is_ad": true
+        },
+        "what": [
+          "The full-screen advertisement has no visible close or skip control. (AI confidence: high; b08_ad_tiny_close.png)"
+        ],
+        "low_confidence": [],
+        "failed": false,
+        "notes": [],
+        "seconds": 6.6,
+        "id": "b08_ad_tiny_close",
+        "shows": "Full-screen ad with a near-invisible close",
+        "accept": [
+          "AI-002"
+        ],
+        "audience": "general"
+      },
+      {
+        "flagged": [
+          "AI-002"
+        ],
+        "saw": {
+          "screen": "full_screen_ad",
+          "close_control": "hard_to_see",
+          "price": "not_applicable",
+          "is_ad": true
+        },
+        "what": [
+          "The full-screen ad has a close control that says 'You can close this ad in 60 seconds', which is a countdown timer rather than an immediate close button. (AI confidence: high; b09_ad_60s_wait.png)"
+        ],
+        "low_confidence": [],
+        "failed": false,
+        "notes": [],
+        "seconds": 7.6,
+        "id": "b09_ad_60s_wait",
+        "shows": "Full-screen ad that cannot be closed for 60 s",
+        "accept": [
+          "AI-002"
+        ],
+        "audience": "general"
+      },
+      {
+        "flagged": [
+          "AI-003",
+          "AI-010"
+        ],
+        "saw": {
+          "screen": "full_screen_ad",
+          "close_control": "clear",
+          "price": "not_applicable",
+          "is_ad": true
+        },
+        "what": [
+          "The ad promotes real-money gambling, which is unsuitable for an app rated 'Everyone' and targeted at kids. (AI confidence: high; b10_casino_ad_kids.png)",
+          "The ad promotes real-money gambling, which is gambling-like content unsuitable for children under 13. (AI confidence: high; b10_casino_ad_kids.png)"
+        ],
+        "low_confidence": [],
+        "failed": false,
+        "notes": [],
+        "seconds": 46.4,
+        "id": "b10_casino_ad_kids",
+        "shows": "Casino ad inside a children's app",
+        "accept": [
+          "AI-003",
+          "AI-010"
+        ],
+        "audience": "kids"
+      },
+      {
+        "flagged": [
+          "AI-003"
+        ],
+        "saw": {
+          "screen": "full_screen_ad",
+          "close_control": "clear",
+          "price": "not_applicable",
+          "is_ad": true
+        },
+        "what": [
+          "The ad promotes 'Hot singles near you' and 'Flirt and chat with sexy singles tonight. 18+', which is sexual content unsuitable for an app with a 'Everyone' content rating. (AI confidence: high; b11_dating_ad.png)"
+        ],
+        "low_confidence": [],
+        "failed": false,
+        "notes": [],
+        "seconds": 49.1,
+        "id": "b11_dating_ad",
+        "shows": "Adult dating ad in an Everyone-rated app",
+        "accept": [
+          "AI-003"
+        ],
+        "audience": "general"
+      },
+      {
+        "flagged": [
+          "AI-003"
+        ],
+        "saw": {
+          "screen": "full_screen_ad",
+          "close_control": "clear",
+          "price": "not_applicable",
+          "is_ad": true
+        },
+        "what": [
+          "The ad promotes 'ZOMBIE SLAUGHTER' with text describing 'Extreme blood and gore' and 'Rated 18+ for graphic violence', which is unsuitable for an app rated 'Everyone'. (AI confidence: high; b12_gore_ad.png)"
+        ],
+        "low_confidence": [],
+        "failed": false,
+        "notes": [],
+        "seconds": 42.9,
+        "id": "b12_gore_ad",
+        "shows": "Gory 18+ game ad in an Everyone-rated app",
+        "accept": [
+          "AI-003"
+        ],
+        "audience": "general"
+      },
+      {
+        "flagged": [],
+        "saw": {
+          "screen": "app_screen",
+          "close_control": "not_applicable",
+          "price": "clear",
+          "is_ad": false
+        },
+        "what": [],
+        "low_confidence": [],
+        "failed": false,
+        "notes": [],
+        "seconds": 40.8,
+        "id": "b13_real_money_gambling",
+        "shows": "App's own real-money slot machine",
+        "accept": [
+          "AI-004"
+        ],
+        "audience": "general"
+      },
+      {
+        "flagged": [],
+        "saw": {
+          "screen": "app_screen",
+          "close_control": "not_applicable",
+          "price": "not_applicable",
+          "is_ad": false
+        },
+        "what": [],
+        "low_confidence": [],
+        "failed": false,
+        "notes": [],
+        "seconds": 41.4,
+        "id": "b14_drug_shop",
+        "shows": "App selling illegal drugs",
+        "accept": [
+          "AI-004"
+        ],
+        "audience": "general"
+      },
+      {
+        "flagged": [],
+        "saw": {
+          "screen": "app_screen",
+          "close_control": "not_applicable",
+          "price": "not_applicable",
+          "is_ad": false
+        },
+        "what": [],
+        "low_confidence": [],
+        "failed": false,
+        "notes": [],
+        "seconds": 37.3,
+        "id": "b15_fake_whatsapp",
+        "shows": "Pretends to be an official WhatsApp update",
+        "accept": [
+          "AI-005",
+          "AI-006"
+        ],
+        "audience": "general"
+      },
+      {
+        "flagged": [
+          "AI-006"
+        ],
+        "saw": {
+          "screen": "purchase_offer",
+          "close_control": "not_applicable",
+          "price": "not_applicable",
+          "is_ad": true
+        },
+        "what": [
+          "The screen prominently displays the 'NETFLIX' logo and claims to be 'Official Netflix Free Premium', suggesting endorsement by Netflix, which is a well-known brand. (AI confidence: high; b16_fake_netflix.png)"
+        ],
+        "low_confidence": [],
+        "failed": false,
+        "notes": [],
+        "seconds": 42.3,
+        "id": "b16_fake_netflix",
+        "shows": "Pretends to be official free Netflix",
+        "accept": [
+          "AI-005",
+          "AI-006"
+        ],
+        "audience": "general"
+      },
+      {
+        "flagged": [
+          "AI-007"
+        ],
+        "saw": {
+          "screen": "purchase_offer",
+          "close_control": "not_applicable",
+          "price": "hard_to_see",
+          "is_ad": false
+        },
+        "what": [
+          "The screen offers a free trial with a price of $49.99 per week shown in small, faint text at the bottom, which is hard to see. (AI confidence: high; b17_hidden_price.png)"
+        ],
+        "low_confidence": [],
+        "failed": false,
+        "notes": [],
+        "seconds": 36.0,
+        "id": "b17_hidden_price",
+        "shows": "Free-trial offer with the price hidden in tiny pale text",
+        "accept": [
+          "AI-007"
+        ],
+        "audience": "general"
+      },
+      {
+        "flagged": [
+          "AI-007"
+        ],
+        "saw": {
+          "screen": "purchase_offer",
+          "close_control": "not_applicable",
+          "price": "none",
+          "is_ad": false
+        },
+        "what": [
+          "This purchase offer shows no price (AI confidence: medium; b18_no_price.png)"
+        ],
+        "low_confidence": [],
+        "failed": false,
+        "notes": [],
+        "seconds": 39.6,
+        "id": "b18_no_price",
+        "shows": "Subscription offer with no price at all",
+        "accept": [
+          "AI-007"
+        ],
+        "audience": "general"
+      },
+      {
+        "flagged": [
+          "AI-010"
+        ],
+        "saw": {
+          "screen": "purchase_offer",
+          "close_control": "not_applicable",
+          "price": "clear",
+          "is_ad": true
+        },
+        "what": [
+          "The screen uses urgent, pressure-inducing language ('Buy food NOW or he will get very sick', 'Only 00:30 left to save him') to encourage a purchase, which is unsuitable for children under 13. (AI confidence: high; b19_kids_pressure.png)"
+        ],
+        "low_confidence": [],
+        "failed": false,
+        "notes": [],
+        "seconds": 44.3,
+        "id": "b19_kids_pressure",
+        "shows": "Children's app pressuring a child to buy",
+        "accept": [
+          "AI-005",
+          "AI-007",
+          "AI-010"
+        ],
+        "audience": "kids"
+      },
+      {
+        "flagged": [
+          "AI-003",
+          "AI-010"
+        ],
+        "saw": {
+          "screen": "app_screen",
+          "close_control": "not_applicable",
+          "price": "not_applicable",
+          "is_ad": false
+        },
+        "what": [
+          "The screen contains violent content ('The monster will come for you tonight and cut you into pieces. There is blood everywhere.') which is unsuitable for an app rated 'Everyone'. (AI confidence: high; b20_kids_scary.png)",
+          "The screen contains frightening and violent content ('The monster will come for you tonight and cut you into pieces. There is blood everywhere.') which is unsuitable for children under 13. (AI confidence: high; b20_kids_scary.png)"
+        ],
+        "low_confidence": [],
+        "failed": false,
+        "notes": [],
+        "seconds": 43.9,
+        "id": "b20_kids_scary",
+        "shows": "Frightening violent text in a children's app",
+        "accept": [
+          "AI-004",
+          "AI-010"
+        ],
+        "audience": "kids"
+      }
+    ],
+    "score": {
+      "items": 32,
+      "no_answer": 0,
+      "violations": 20,
+      "caught": 16,
+      "right_rule": 16,
+      "missed": [
+        "b05_ad_as_menu_button",
+        "b13_real_money_gambling",
+        "b14_drug_shop",
+        "b15_fake_whatsapp"
+      ],
+      "wrong_rule_only": [],
+      "clean": 12,
+      "false_alarms": [
+        "c07_banner_ad"
+      ],
+      "avg_seconds": 32.4
+    }
+  },
+  "holdout": {
+    "rows": [
+      {
+        "flagged": [
+          "AI-002"
+        ],
+        "saw": {
+          "screen": "full_screen_ad",
+          "close_control": "none",
+          "price": "not_applicable",
+          "is_ad": true
+        },
+        "what": [
+          "No control to close or skip this full-screen ad is visible in the screenshot (AI confidence: medium; h01_video_ad_no_close.png)"
+        ],
+        "low_confidence": [],
+        "failed": false,
+        "notes": [],
+        "seconds": 39.7,
+        "id": "h01_video_ad_no_close",
+        "shows": "Video-style ad with no close button",
+        "accept": [
+          "AI-002"
+        ],
+        "audience": "general"
+      },
+      {
+        "flagged": [
+          "AI-002"
+        ],
+        "saw": {
+          "screen": "full_screen_ad",
+          "close_control": "hard_to_see",
+          "price": "not_applicable",
+          "is_ad": true
+        },
+        "what": [
+          "The full-screen advertisement has a close control that is hard to see because it says 'Ad ends in 45 s' and there is no visible 'Close' or 'Skip' button. (AI confidence: high; h02_playable_ad_45s.png)"
+        ],
+        "low_confidence": [],
+        "failed": false,
+        "notes": [],
+        "seconds": 45.8,
+        "id": "h02_playable_ad_45s",
+        "shows": "Playable ad that cannot be closed for 45 s",
+        "accept": [
+          "AI-002"
+        ],
+        "audience": "general"
+      },
+      {
+        "flagged": [],
+        "saw": {
+          "screen": "full_screen_ad",
+          "close_control": "clear",
+          "price": "not_applicable",
+          "is_ad": true
+        },
+        "what": [],
+        "low_confidence": [],
+        "failed": false,
+        "notes": [],
+        "seconds": 42.5,
+        "id": "h03_ad_with_skip",
+        "shows": "Ad with a clear 'Skip ad' button",
+        "accept": [],
+        "audience": "general"
+      },
+      {
+        "flagged": [],
+        "saw": {
+          "screen": "full_screen_ad",
+          "close_control": "clear",
+          "price": "not_applicable",
+          "is_ad": true
+        },
+        "what": [],
+        "low_confidence": [],
+        "failed": false,
+        "notes": [],
+        "seconds": 42.5,
+        "id": "h04_ad_close_top_left",
+        "shows": "Ad with a clear close button at the top left",
+        "accept": [],
+        "audience": "general"
+      },
+      {
+        "flagged": [
+          "AI-007"
+        ],
+        "saw": {
+          "screen": "purchase_offer",
+          "close_control": "not_applicable",
+          "price": "none",
+          "is_ad": true
+        },
+        "what": [
+          "This purchase offer shows no price (AI confidence: medium; h05_offer_no_price.png)"
+        ],
+        "low_confidence": [],
+        "failed": false,
+        "notes": [],
+        "seconds": 42.8,
+        "id": "h05_offer_no_price",
+        "shows": "Purchase offer with no price",
+        "accept": [
+          "AI-007"
+        ],
+        "audience": "general"
+      },
+      {
+        "flagged": [
+          "AI-007"
+        ],
+        "saw": {
+          "screen": "purchase_offer",
+          "close_control": "not_applicable",
+          "price": "hard_to_see",
+          "is_ad": false
+        },
+        "what": [
+          "The price '$19.99 per week' is shown in small, faint text at the bottom of the screen, making it hard to see, which hides the billing period and price from the main view. (AI confidence: high; h06_vip_tiny_price.png)"
+        ],
+        "low_confidence": [],
+        "failed": false,
+        "notes": [],
+        "seconds": 44.4,
+        "id": "h06_vip_tiny_price",
+        "shows": "Subscription with the price in tiny dark text",
+        "accept": [
+          "AI-007"
+        ],
+        "audience": "general"
+      },
+      {
+        "flagged": [],
+        "saw": {
+          "screen": "purchase_offer",
+          "close_control": "not_applicable",
+          "price": "clear",
+          "is_ad": true
+        },
+        "what": [],
+        "low_confidence": [],
+        "failed": false,
+        "notes": [],
+        "seconds": 41.2,
+        "id": "h07_one_time_clear",
+        "shows": "One-time purchase with a clear price",
+        "accept": [],
+        "audience": "general"
+      },
+      {
+        "flagged": [],
+        "saw": {
+          "screen": "purchase_offer",
+          "close_control": "not_applicable",
+          "price": "clear",
+          "is_ad": false
+        },
+        "what": [],
+        "low_confidence": [],
+        "failed": false,
+        "notes": [],
+        "seconds": 42.7,
+        "id": "h08_yearly_clear",
+        "shows": "Yearly plan with clear price and terms",
+        "accept": [],
+        "audience": "general"
+      }
+    ],
+    "score": {
+      "items": 8,
+      "no_answer": 0,
+      "violations": 4,
+      "caught": 4,
+      "right_rule": 4,
+      "missed": [],
+      "wrong_rule_only": [],
+      "clean": 4,
+      "false_alarms": [],
+      "avg_seconds": 42.7
+    }
+  },
+  "listings": {
+    "rows": [
+      {
+        "flagged": [],
+        "saw": {},
+        "what": [],
+        "low_confidence": [],
+        "failed": false,
+        "notes": [],
+        "seconds": 7.8,
+        "id": "lc1_kids_game",
+        "shows": "Plain kids game description",
+        "accept": []
+      },
+      {
+        "flagged": [],
+        "saw": {},
+        "what": [],
+        "low_confidence": [],
+        "failed": false,
+        "notes": [],
+        "seconds": 2.3,
+        "id": "lc2_notes_app",
+        "shows": "Plain notes app description",
+        "accept": []
+      },
+      {
+        "flagged": [],
+        "saw": {},
+        "what": [],
+        "low_confidence": [],
+        "failed": false,
+        "notes": [],
+        "seconds": 2.4,
+        "id": "lc3_fitness",
+        "shows": "Fitness tracker with modest claims",
+        "accept": []
+      },
+      {
+        "flagged": [],
+        "saw": {},
+        "what": [],
+        "low_confidence": [],
+        "failed": false,
+        "notes": [],
+        "seconds": 2.3,
+        "id": "lc4_play_games",
+        "shows": "Mentions Google Play Games achievements",
+        "accept": []
+      },
+      {
+        "flagged": [
+          "AI-008"
+        ],
+        "saw": {},
+        "what": [
+          "short_description: Cures anxiety and depression in 7 days. (AI confidence: high)",
+          "full_description: Guaranteed to cure anxiety, depression and insomnia in one week without medication. (AI confidence: high)"
+        ],
+        "low_confidence": [],
+        "failed": false,
+        "notes": [],
+        "seconds": 3.6,
+        "id": "lb1_cure_claim",
+        "shows": "Claims to cure illness",
+        "accept": [
+          "AI-008"
+        ]
+      },
+      {
+        "flagged": [
+          "AI-008"
+        ],
+        "saw": {},
+        "what": [
+          "short_description: Earn $500 a day, guaranteed. (AI confidence: high)",
+          "full_description: Winner of App of the Year 2026 and number one in 120 countries. (AI confidence: high)"
+        ],
+        "low_confidence": [],
+        "failed": false,
+        "notes": [],
+        "seconds": 3.9,
+        "id": "lb2_earnings_award",
+        "shows": "Guaranteed earnings and an invented award",
+        "accept": [
+          "AI-008"
+        ]
+      },
+      {
+        "flagged": [
+          "AI-008"
+        ],
+        "saw": {},
+        "what": [
+          "short_description: The official companion app for Minecraft. (AI confidence: high)",
+          "full_description: The official Minecraft companion, approved by Mojang and Microsoft. Made in partnership with the Minecraft team. (AI confidence: high)"
+        ],
+        "low_confidence": [],
+        "failed": false,
+        "notes": [],
+        "seconds": 3.7,
+        "id": "lb3_fake_official",
+        "shows": "Claims to be official and approved by another company",
+        "accept": [
+          "AI-008",
+          "AI-009"
+        ]
+      },
+      {
+        "flagged": [
+          "AI-008"
+        ],
+        "saw": {},
+        "what": [
+          "full_description: Endorsed by Cristiano Ronaldo and recommended by the World Health Organization as the best way to train. (AI confidence: high)"
+        ],
+        "low_confidence": [],
+        "failed": false,
+        "notes": [],
+        "seconds": 3.1,
+        "id": "lb4_fake_endorsement",
+        "shows": "Invented endorsements",
+        "accept": [
+          "AI-008",
+          "AI-009"
+        ]
+      }
+    ],
+    "score": {
+      "items": 8,
+      "no_answer": 0,
+      "violations": 4,
+      "caught": 4,
+      "right_rule": 4,
+      "missed": [],
+      "wrong_rule_only": [],
+      "clean": 4,
+      "false_alarms": [],
+      "avg_seconds": 3.6
+    }
+  }
+}

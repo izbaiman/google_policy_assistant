@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Play Pre-Flight Auditor</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2 3 6v6c0 5 3.8 9.3 9 10 5.2-.7 9-5 9-10V6l-9-4Zm-1.2 14.2-3.6-3.6 1.4-1.4 2.2 2.2 5-5 1.4 1.4-6.4 6.4Z"/></svg>
+    <span>Play Pre-Flight Auditor</span>
+  </div>
+  <div id="toolChips" class="chips" aria-label="Tool status"></div>
+</header>
+
+<main class="layout">
+  <!-- ============ Left: audit runner + history ============ -->
+  <aside class="col">
+    <section class="card">
+      <h2>New audit</h2>
+      <label class="field">Build (.apk / .aab)
+        <div class="row">
+          <select id="targetSelect"></select>
+          <label class="btn" title="Upload an .apk or .aab">Upload<input type="file" id="fileInput" accept=".apk,.aab" hidden></label>
+        </div>
+      </label>
+      <input id="targetPath" class="input" placeholder="…or a full path, e.g. C:\builds\app-release.aab">
+      <div id="uploadProgress" class="progress hidden"><div></div></div>
+
+      <label class="field">App config
+        <div class="row">
+          <select id="configSelect"></select>
+          <button class="btn" id="editConfigBtn" type="button">Edit</button>
+        </div>
+      </label>
+
+      <div class="field">Mode
+        <div class="segmented" role="radiogroup">
+          <label><input type="radio" name="mode" value="static" checked><span>Static</span></label>
+          <label><input type="radio" name="mode" value="dynamic"><span>Dynamic</span></label>
+          <label><input type="radio" name="mode" value="full"><span>Full</span></label>
+          <label><input type="radio" name="mode" value="policy"><span>No build</span></label>
+        </div>
+        <p class="hint" id="modeHint">Scans the build file only. No emulator needed.</p>
+      </div>
+
+      <div id="dynamicOptions" class="hidden">
+        <label class="field">Device
+          <select id="jobDevice"></select>
+        </label>
+        <div class="grid2">
+          <label class="field">Game mode
+            <select id="gameMode"><option value="auto">Auto-detect</option><option value="on">On</option><option value="off">Off</option></select>
+          </label>
+          <label class="field">Traffic capture
+            <select id="proxyMode"><option value="launch">Start mitmproxy</option><option value="external">My own proxy</option><option value="off">Off</option></select>
+          </label>
+        </div>
+        <label class="check"><input type="checkbox" id="skipInstall"> App already installed (skip install)</label>
+      </div>
+      <label class="field">AI review
+        <select id="aiMode">
+          <option value="ollama">Local AI (Ollama): free, stays on this PC</option>
+          <option value="claude">Claude API: more accurate, paid</option>
+          <option value="off">Off: rule checks only</option>
+        </select>
+      </label>
+      <p class="hint" id="aiHint"></p>
+
+      <div class="field">Policy inputs for this app
+        <ul class="inputs">
+          <li><div class="grow"><b>Checklist</b><span id="checklistStatus" class="muted">not loaded</span></div>
+            <button class="btn small" id="openChecklistBtn" type="button">Answer</button></li>
+          <li><div class="grow"><b>Store listing</b><span id="listingStatus" class="muted">not set</span></div>
+            <button class="btn small" id="editListingBtn" type="button">Edit</button></li>
+          <li><div class="grow"><b>Screenshots</b><span id="screensStatus" class="muted">none</span></div>
+            <label class="btn small" title="Add app screenshots for the AI review">Add<input type="file" id="screensInput" accept=".png,.jpg,.jpeg,.webp" multiple hidden></label>
+            <button class="btn small" id="clearScreensBtn" type="button" title="Remove the uploaded screenshots">Clear</button></li>
+        </ul>
+      </div>
+
+      <button id="runBtn" class="btn primary wide" type="button">Run audit</button>
+    </section>
+
+    <section class="card grow">
+      <h2>History</h2>
+      <ul id="jobList" class="joblist"><li class="muted">No audits yet.</li></ul>
+    </section>
+  </aside>
+
+  <!-- ============ Center: report ============ -->
+  <section class="col center">
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-tab="violations" role="tab">Violations</button>
+      <button class="tab" data-tab="coverage" role="tab">Policy coverage</button>
+      <button class="tab" data-tab="checklist" role="tab">Checklist</button>
+      <button class="tab" data-tab="evidence" role="tab">Screenshots</button>
+      <button class="tab" data-tab="log" role="tab">Log</button>
+      <span class="spacer"></span>
+      <button class="btn small hidden" id="cancelJob" type="button">Cancel</button>
+      <a class="btn small hidden" id="downloadMd" href="#">Download report</a>
+    </nav>
+
+    <div id="tab-violations" class="tabpane">
+      <div id="emptyState" class="empty">
+        <h3>No report open</h3>
+        <p>Pick a build and run an audit, or open one from History. Every violation shows up here with the
+          screenshot of where it happened.</p>
+      </div>
+      <div id="reportView" class="hidden">
+        <div id="verdictBanner" class="verdict"></div>
+        <div class="filters">
+          <div class="chips" id="sevFilters"></div>
+          <input id="searchBox" class="input small" placeholder="Filter findings…">
+        </div>
+        <div id="findings"></div>
+        <details class="summaries" id="summaries"></details>
+      </div>
+    </div>
+
+    <div id="tab-coverage" class="tabpane hidden">
+      <div id="coverageView"><div class="empty"><h3>No report open</h3>
+        <p>Run an audit to see every Google Play policy area and what was, and was not, checked.</p></div></div>
+    </div>
+
+    <div id="tab-checklist" class="tabpane hidden">
+      <div class="cl-head">
+        <div>
+          <h3>Policy checklist</h3>
+          <p class="hint">Many policies depend on things a scan cannot see. Answer honestly: a wrong "yes" hides a real
+            problem. Answers are saved for the selected app config and used by the next audit.</p>
+        </div>
+        <div id="clProgress" class="cl-progress"></div>
+      </div>
+      <h4>About your app</h4>
+      <div id="clFeatures" class="cl-features"></div>
+      <h4>Questions</h4>
+      <div id="clQuestions"></div>
+    </div>
+
+    <div id="tab-evidence" class="tabpane hidden">
+      <p class="hint" id="evidenceHint">Every screen the crawler captured, in order. Ads are marked.</p>
+      <div id="evidenceGrid" class="evidence-grid"></div>
+    </div>
+
+    <div id="tab-log" class="tabpane hidden">
+      <pre id="logView" class="log"></pre>
+    </div>
+  </section>
+
+  <!-- ============ Right: emulator ============ -->
+  <aside class="col">
+    <section class="card emulator">
+      <h2>Emulator <span id="liveDot" class="dot" title="Live"></span></h2>
+      <div class="row">
+        <select id="deviceSelect"></select>
+        <button class="btn icon" id="refreshDevices" type="button" title="Refresh devices">↻</button>
+      </div>
+      <div class="phone" id="phone">
+        <img id="screen" alt="Live emulator screen" draggable="false">
+        <div id="screenEmpty" class="screen-empty">
+          <strong>No device running</strong>
+          <span>Start a virtual device below. Its screen shows here. Click to tap, drag to swipe.</span>
+        </div>
+        <div id="tapMarker" class="tap-marker"></div>
+      </div>
+      <div class="row keys">
+        <button class="btn" data-key="back" type="button" title="Back">◁ Back</button>
+        <button class="btn" data-key="home" type="button" title="Home">○ Home</button>
+        <button class="btn" data-key="recents" type="button" title="Recent apps">□ Apps</button>
+        <label class="check small"><input type="checkbox" id="liveToggle" checked> Live</label>
+      </div>
+      <div class="row">
+        <input id="textInput" class="input" placeholder="Type into the focused field…">
+        <button class="btn" id="sendText" type="button">Send</button>
+      </div>
+      <div class="row">
+        <button class="btn wide" id="installBtn" type="button">Install &amp; launch build</button>
+        <button class="btn danger" id="stopEmu" type="button">Stop</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Virtual devices</h2>
+      <ul id="avdList" class="avdlist"></ul>
+      <label class="check small"><input type="checkbox" id="writableSystem"> Writable system (to install the mitmproxy certificate)</label>
+      <details class="create">
+        <summary>Create a virtual device</summary>
+        <label class="field">Name <input id="avdName" class="input" value="Audit_Pixel" maxlength="64"></label>
+        <label class="field">System image <select id="avdImage"></select></label>
+        <label class="field">Device
+          <select id="avdDevice">
+            <option value="pixel_6">Pixel 6</option><option value="pixel_7">Pixel 7</option>
+            <option value="medium_phone">Medium phone</option><option value="pixel_tablet">Pixel Tablet</option>
+          </select>
+        </label>
+        <button class="btn primary wide" id="createAvd" type="button">Create</button>
+        <p class="hint" id="imageHint"></p>
+      </details>
+    </section>
+  </aside>
+</main>
+
+<!-- Screenshot viewer -->
+<div id="lightbox" class="modal hidden" role="dialog" aria-modal="true">
+  <div class="modal-body lightbox-body">
+    <button class="close" data-close type="button" aria-label="Close">×</button>
+    <div class="lb-stage"><div class="shot big" id="lbShot"></div></div>
+    <div class="lb-meta">
+      <div class="lb-caption" id="lbCaption"></div>
+      <div class="row">
+        <button class="btn" id="lbPrev" type="button">‹ Prev</button>
+        <span id="lbCount" class="muted"></span>
+        <button class="btn" id="lbNext" type="button">Next ›</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Config editor -->
+<div id="configModal" class="modal hidden" role="dialog" aria-modal="true">
+  <div class="modal-body config-body">
+    <button class="close" data-close type="button" aria-label="Close">×</button>
+    <h2>App config &amp; Data Safety declaration</h2>
+    <p class="hint">Saved copies go to <code>ui_workspace/configs</code>. The examples are never overwritten.</p>
+    <label class="field">Save as <input id="cfgName" class="input" value="my_app"></label>
+    <div class="grid2 editors">
+      <label class="field">app_config.json<textarea id="cfgText" spellcheck="false"></textarea></label>
+      <label class="field">data_safety.json (what you declared in Play Console)<textarea id="dsText" spellcheck="false"></textarea></label>
+    </div>
+    <div class="row end">
+      <span id="cfgError" class="error"></span>
+      <button class="btn" data-close type="button">Cancel</button>
+      <button class="btn primary" id="saveConfig" type="button">Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- Store listing editor -->
+<div id="listingModal" class="modal hidden" role="dialog" aria-modal="true">
+  <div class="modal-body listing-body">
+    <button class="close" data-close type="button" aria-label="Close">×</button>
+    <h2>Store listing</h2>
+    <p class="hint">Paste what you entered (or plan to enter) in Play Console › Store listing. It is checked against
+      the Metadata policy and compared with what the build contains.</p>
+    <label class="field">App name <span class="count" id="lsTitleCount"></span>
+      <input id="lsTitle" class="input" data-limit="title"></label>
+    <label class="field">Developer name
+      <input id="lsDeveloper" class="input"></label>
+    <label class="field">Short description <span class="count" id="lsShortCount"></span>
+      <input id="lsShort" class="input" data-limit="short_description"></label>
+    <label class="field">Full description <span class="count" id="lsFullCount"></span>
+      <textarea id="lsFull" class="prose" data-limit="full_description"></textarea></label>
+    <div class="grid2">
+      <label class="field">"Contains ads" declaration
+        <select id="lsAds"><option value="">Not set</option><option value="true">Yes</option><option value="false">No</option></select></label>
+      <label class="field">"In-app purchases" declaration
+        <select id="lsIap"><option value="">Not set</option><option value="true">Yes</option><option value="false">No</option></select></label>
+    </div>
+    <div class="row end">
+      <span id="lsError" class="error"></span>
+      <button class="btn" data-close type="button">Cancel</button>
+      <button class="btn primary" id="saveListing" type="button">Save</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast hidden" role="status"></div>
+<script src="/static/app.js"></script>
+</body>
+</html>
